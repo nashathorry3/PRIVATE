@@ -1,0 +1,17 @@
+{
+  "name": "warehouse-management-app",
+  "version": "1.0.0",
+  "description": "Warehouse management system: products, locations, inventory, receiving, orders, transfers, and a full audit trail.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

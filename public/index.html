@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📦 Warehouse Manager</h1>
+    <nav id="nav">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="inventory">Inventory</button>
+      <button data-view="products">Products</button>
+      <button data-view="locations">Locations</button>
+      <button data-view="orders">Orders</button>
+      <button data-view="activity">Activity</button>
+    </nav>
+  </header>
+
+  <main id="main"></main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <template id="tpl-dashboard">
+    <section>
+      <div class="stat-grid" id="stats"></div>
+      <div class="two-col">
+        <div class="card">
+          <h2>⚠️ Low stock</h2>
+          <table id="low-stock-table">
+            <thead><tr><th>SKU</th><th>Product</th><th class="num">On hand</th><th class="num">Reorder at</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty hidden" id="low-stock-empty">All stock levels are healthy.</p>
+        </div>
+        <div class="card">
+          <h2>Recent activity</h2>
+          <table id="recent-table">
+            <thead><tr><th>Type</th><th>Product</th><th class="num">Qty</th><th>Detail</th><th>When</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty hidden" id="recent-empty">No activity yet.</p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-inventory">
+    <section>
+      <div class="card">
+        <h2>Stock on hand</h2>
+        <table id="inventory-table">
+          <thead><tr><th>SKU</th><th>Product</th><th>Location</th><th>Zone</th><th class="num">Qty</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty hidden" id="inventory-empty">No stock on hand. Receive some below.</p>
+      </div>
+      <div class="three-col">
+        <div class="card">
+          <h2>Receive stock</h2>
+          <form id="form-receive">
+            <label>Product <select name="product_id" data-options="products" required></select></label>
+            <label>Into location <select name="location_id" data-options="locations" required></select></label>
+            <label>Quantity <input name="quantity" type="number" min="1" required></label>
+            <label>Reference <input name="reference" placeholder="PO-1234"></label>
+            <button type="submit">Receive</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Transfer stock</h2>
+          <form id="form-transfer">
+            <label>Product <select name="product_id" data-options="products" required></select></label>
+            <label>From <select name="from_location_id" data-options="locations" required></select></label>
+            <label>To <select name="to_location_id" data-options="locations" required></select></label>
+            <label>Quantity <input name="quantity" type="number" min="1" required></label>
+            <button type="submit">Transfer</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Adjust stock</h2>
+          <form id="form-adjust">
+            <label>Product <select name="product_id" data-options="products" required></select></label>
+            <label>Location <select name="location_id" data-options="locations" required></select></label>
+            <label>Delta (+/−) <input name="delta" type="number" required placeholder="-3"></label>
+            <label>Reason <input name="reason" required placeholder="cycle count correction"></label>
+            <button type="submit">Adjust</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-products">
+    <section>
+      <div class="card">
+        <h2>Products</h2>
+        <table id="products-table">
+          <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th class="num">Unit price</th><th class="num">Reorder at</th><th class="num">On hand</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty hidden" id="products-empty">No products yet.</p>
+      </div>
+      <div class="card narrow">
+        <h2>Add product</h2>
+        <form id="form-product">
+          <label>SKU <input name="sku" required placeholder="WID-100"></label>
+          <label>Name <input name="name" required></label>
+          <label>Category <input name="category" placeholder="General"></label>
+          <label>Unit price (USD) <input name="unit_price_usd" type="number" min="0" step="0.01" value="0"></label>
+          <label>Reorder point <input name="reorder_point" type="number" min="0" value="0"></label>
+          <button type="submit">Add product</button>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-locations">
+    <section>
+      <div class="card">
+        <h2>Locations</h2>
+        <table id="locations-table">
+          <thead><tr><th>Code</th><th>Name</th><th>Zone</th><th class="num">Used / Capacity</th><th class="num">Products</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card narrow">
+        <h2>Add location</h2>
+        <form id="form-location">
+          <label>Code <input name="code" required placeholder="C-01"></label>
+          <label>Name <input name="name" required placeholder="Aisle C, Rack 1"></label>
+          <label>Zone <input name="zone" placeholder="C"></label>
+          <label>Capacity <input name="capacity" type="number" min="1" value="1000"></label>
+          <button type="submit">Add location</button>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-orders">
+    <section>
+      <div class="card">
+        <h2>Orders</h2>
+        <table id="orders-table">
+          <thead><tr><th>Order #</th><th>Customer</th><th>Items</th><th>Status</th><th>Created</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty hidden" id="orders-empty">No orders yet.</p>
+      </div>
+      <div class="card narrow">
+        <h2>New order</h2>
+        <form id="form-order">
+          <label>Customer <input name="customer" required></label>
+          <div id="order-lines"></div>
+          <button type="button" id="add-line" class="secondary">+ Add line</button>
+          <button type="submit">Create order</button>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-activity">
+    <section>
+      <div class="card">
+        <h2>Transaction log</h2>
+        <table id="activity-table">
+          <thead><tr><th>#</th><th>Type</th><th>SKU</th><th>Product</th><th class="num">Qty</th><th>From</th><th>To</th><th>Ref / note</th><th>When</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty hidden" id="activity-empty">No transactions yet.</p>
+      </div>
+    </section>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
