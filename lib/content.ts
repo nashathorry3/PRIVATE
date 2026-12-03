@@ -2,13 +2,13 @@
  * All copy, branding and imagery lives here so the page can be re-branded
  * or translated without touching component code.
  *
- * Images point to Unsplash. If an image cannot be loaded (offline, blocked,
- * removed), <SmartImage> renders a generated SVG placeholder instead, so every
- * section still renders.
+ * Photos are stored locally in /public/images (sourced from Unsplash, free to
+ * use under the Unsplash License). Swap a file or change a name here to replace
+ * one. If an image ever fails to load, <SmartImage> renders a generated SVG
+ * placeholder instead, so every section still renders.
  */
 
-const u = (id: string, w = 1600) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+const img = (name: string) => `/images/${name}.jpg`;
 
 export const brand = {
   name: "Lindner",
@@ -36,7 +36,7 @@ export const hero = {
   text: "Von der Wandgestaltung bis zum kompletten Innenausbau: Wir planen, koordinieren und setzen um – mit festen Ansprechpartnern und verbindlichen Terminen.",
   primaryCta: { label: "Kostenloses Angebot", href: "#angebot" },
   secondaryCta: { label: "Projekte ansehen", href: "#projekte" },
-  image: u("photo-1600210492486-724fe5c67fb0", 2400),
+  image: img("hero-living"),
   badge: { value: "4.9", label: "aus 380+ Bewertungen" },
   stats: [
     { value: "25+", label: "Jahre Erfahrung" },
@@ -56,42 +56,42 @@ export const services = {
       short: "Malerarbeiten",
       text: "Präzise Kanten, gleichmäßige Flächen und Farbtöne, die zum Licht Ihres Raumes passen.",
       bullets: ["Innen- & Fassadenanstrich", "Kalk-, Lehm- & Effektputze", "Tapezier- und Spachteltechniken"],
-      image: u("photo-1562259949-e8e7689d7828"),
+      image: img("svc-painting"),
     },
     {
       title: "Trockenbau & Innenausbau",
       short: "Trockenbau",
       text: "Neue Raumaufteilungen, abgehängte Decken und Einbauten – schnell, staubarm und maßgenau.",
       bullets: ["Wände, Decken & Vorsatzschalen", "Schall- und Wärmedämmung", "Integrierte Beleuchtung"],
-      image: u("photo-1503387762-592deb58ef4e"),
+      image: img("svc-interior"),
     },
     {
       title: "Bodenbeläge",
       short: "Bodenbeläge",
       text: "Parkett, Vinyl oder Fliese: Wir bereiten den Untergrund vor und verlegen langlebig.",
       bullets: ["Parkett schleifen & versiegeln", "Designbeläge & Fliesen", "Sockelleisten & Übergänge"],
-      image: u("photo-1581858726788-75bc0f6a952d"),
+      image: img("svc-flooring"),
     },
     {
       title: "Bad- & Küchenrenovierung",
       short: "Bad & Küche",
       text: "Komplettsanierung mit allen Gewerken – von der Planung bis zur letzten Silikonfuge.",
       bullets: ["3D-Planung vorab", "Koordination aller Gewerke", "Barrierearme Lösungen"],
-      image: u("photo-1556911220-bff31c812dba"),
+      image: img("svc-kitchen"),
     },
     {
       title: "Komplettsanierung",
       short: "Komplettsanierung",
       text: "Wohnung oder Haus: Wir übernehmen das Projektmanagement und übergeben schlüsselfertig.",
       bullets: ["Fester Projektleiter", "Wöchentliche Statusberichte", "Schlüsselfertige Übergabe"],
-      image: u("photo-1600607687939-ce8a6c25118c"),
+      image: img("svc-renovation"),
     },
   ],
 };
 
 export const story = {
   eyebrow: "Warum Lindner",
-  image: u("photo-1504307651254-35680f356dfd", 1400),
+  image: img("story-portrait"),
   caption: { name: "Jonas Lindner", role: "Malermeister & Inhaber" },
   beats: [
     {
@@ -120,7 +120,7 @@ export const beforeAfter = {
   // The "before" state is derived from the same photo with a CSS treatment so
   // both halves always show the identical room. Replace `before` with a real
   // photo of the unrenovated space when available.
-  after: u("photo-1513694203232-719a280e022f", 2000),
+  after: img("before-after"),
   before: null as string | null,
   labels: { before: "Vorher", after: "Nachher" },
   facts: [
@@ -135,14 +135,16 @@ export const gallery = {
   title: "Ausgewählte Arbeiten.",
   text: "Ein Auszug aus abgeschlossenen Projekten in Wohnungen, Häusern und Gewerbeflächen.",
   items: [
-    { src: u("photo-1600585154340-be6161a56a0c", 1200), title: "Einfamilienhaus, Potsdam", tag: "Fassade", ratio: "aspect-[4/5]" },
-    { src: u("photo-1600566753190-17f0baa2a6c3", 1200), title: "Küche, Charlottenburg", tag: "Küche", ratio: "aspect-[4/3]" },
-    { src: u("photo-1586023492125-27b2c045efd7", 1200), title: "Wohnzimmer, Mitte", tag: "Malerarbeiten", ratio: "aspect-square" },
-    { src: u("photo-1595526114035-0d45ed16cfbf", 1200), title: "Schlafzimmer, Pankow", tag: "Innenausbau", ratio: "aspect-[3/4]" },
-    { src: u("photo-1484154218962-a197022b5858", 1200), title: "Wohnküche, Friedrichshain", tag: "Komplettsanierung", ratio: "aspect-[4/3]" },
-    { src: u("photo-1560448204-e02f11c3d0e2", 1200), title: "Apartment, Kreuzberg", tag: "Boden", ratio: "aspect-[4/5]" },
-    { src: u("photo-1502005229762-cf1b2da7c5d6", 1200), title: "Loft, Moabit", tag: "Trockenbau", ratio: "aspect-[4/3]" },
-    { src: u("photo-1507089947368-19c1da9775ae", 1200), title: "Altbau, Schöneberg", tag: "Wandgestaltung", ratio: "aspect-square" },
+    { src: img("g-house"), title: "Einfamilienhaus, Potsdam", tag: "Fassade", ratio: "aspect-[4/5]" },
+    { src: img("g-kitchen"), title: "Küche, Charlottenburg", tag: "Küche", ratio: "aspect-[4/3]" },
+    { src: img("g-living"), title: "Wohnzimmer, Mitte", tag: "Malerarbeiten", ratio: "aspect-square" },
+    { src: img("g-bathroom"), title: "Bad, Wilmersdorf", tag: "Badsanierung", ratio: "aspect-[3/4]" },
+    { src: img("g-bedroom"), title: "Schlafzimmer, Pankow", tag: "Innenausbau", ratio: "aspect-[4/3]" },
+    { src: img("g-newbuild"), title: "Neubau, Zehlendorf", tag: "Fassade", ratio: "aspect-[4/3]" },
+    { src: img("g-open-kitchen"), title: "Wohnküche, Friedrichshain", tag: "Komplettsanierung", ratio: "aspect-[4/5]" },
+    { src: img("g-dining"), title: "Essbereich, Steglitz", tag: "Wandgestaltung", ratio: "aspect-square" },
+    { src: img("g-apartment"), title: "Apartment, Kreuzberg", tag: "Boden", ratio: "aspect-[4/3]" },
+    { src: img("g-staircase"), title: "Maisonette, Moabit", tag: "Trockenbau", ratio: "aspect-[3/4]" },
   ],
 };
 
@@ -150,7 +152,7 @@ export const upload = {
   eyebrow: "Schnell-Einschätzung",
   title: "Foto hochladen. Einschätzung in 24 Stunden.",
   text: "Schicken Sie uns ein Foto Ihres Raumes – wir melden uns mit einer ersten Kostenschätzung, kostenlos und unverbindlich.",
-  image: u("photo-1600607687939-ce8a6c25118c", 2400),
+  image: img("banner-living"),
   dropLabel: "Foto hierher ziehen oder auswählen",
   dropHint: "JPG, PNG oder HEIC · max. 10 MB",
   submit: "Foto senden",
@@ -165,22 +167,22 @@ export const process = {
     {
       title: "Erstgespräch",
       text: "Telefonisch oder vor Ort: Wir klären Wünsche, Budget und Zeitrahmen.",
-      image: u("photo-1556761175-b413da4baf72", 900),
+      image: img("p-consult"),
     },
     {
       title: "Aufmaß & Angebot",
       text: "Wir messen exakt auf und senden ein transparentes Festpreisangebot.",
-      image: u("photo-1503387762-592deb58ef4e", 900),
+      image: img("p-plan"),
     },
     {
       title: "Ausführung",
       text: "Ihr Projektleiter koordiniert alle Gewerke – sauber und termintreu.",
-      image: u("photo-1562259949-e8e7689d7828", 900),
+      image: img("p-work"),
     },
     {
       title: "Abnahme",
       text: "Gemeinsame Begehung, Endreinigung und 5 Jahre Gewährleistung.",
-      image: u("photo-1600210492486-724fe5c67fb0", 900),
+      image: img("hero-living"),
     },
   ],
 };
@@ -189,7 +191,7 @@ export const quote = {
   eyebrow: "Angebot anfragen",
   title: "Ihr Projekt in drei kurzen Schritten.",
   text: "Beantworten Sie ein paar Fragen – wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.",
-  image: u("photo-1560185007-cde436f6a4d0", 1600),
+  image: img("quote-dining"),
   perks: ["Kostenlos & unverbindlich", "Antwort innerhalb von 24 h", "Festpreis-Angebot"],
   serviceOptions: [
     { id: "maler", label: "Malerarbeiten" },

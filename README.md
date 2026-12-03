@@ -21,7 +21,7 @@ components/
 
 ## Notes
 
-- **Imagery** comes from Unsplash. `SmartImage` falls back to a generated SVG
+- **Imagery** lives in `public/images` (downloaded from Unsplash, Unsplash License). `SmartImage` falls back to a generated SVG
   placeholder if a photo can't load, so every section renders offline too.
 - **Before/After**: with `beforeAfter.before = null`, the "Vorher" side is the same photo
   with an aged CSS treatment (always the identical room). Set a real photo URL to replace it.
