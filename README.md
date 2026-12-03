@@ -6,6 +6,7 @@ Next.js (App Router) · Tailwind CSS v4 · Framer Motion · Lucide React
 npm install
 npm run dev     # http://localhost:3000
 npm run build && npm start
+npm run export  # static site in ./out – upload to any static host (Netlify, GitHub Pages, S3…)
 ```
 
 ## Structure
